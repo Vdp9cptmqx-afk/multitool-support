@@ -1,0 +1,16 @@
+.DS_Store
+*.log
+*.env
+.env*
+*.mobileprovision
+*.key
+*.pem
+*.p12
+*.p8
+*.dmg
+*.app/
+*.xcarchive/
+*.xcodeproj/
+*.swift
+*.zip
+__pycache__/

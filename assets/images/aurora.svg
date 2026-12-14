@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 680" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="veil" x2="1" y2="0">
+      <stop stop-color="#9894ff"/><stop offset=".22" stop-color="#9fabff" stop-opacity=".4"/><stop offset=".5" stop-color="#c5d3ff" stop-opacity=".08"/><stop offset=".77" stop-color="#ffc4ef" stop-opacity=".5"/><stop offset="1" stop-color="#ff98cf"/>
+    </linearGradient>
+    <linearGradient id="silk" x1="0" x2="0" y1=".13" y2="1">
+      <stop stop-color="#fff" stop-opacity=".14"/><stop offset=".23" stop-color="#b1caff" stop-opacity=".56"/><stop offset=".72" stop-color="#9b88ff" stop-opacity=".68"/><stop offset="1" stop-color="#8258ff" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1=".12" x2="0.18" y2="1">
+      <stop stop-color="#fff"/><stop offset=".16" stop-color="#d4eaff"/><stop offset=".47" stop-color="#92b8ff"/><stop offset=".82" stop-color="#947aff"/><stop offset="1" stop-color="#b8a2ff"/>
+    </linearGradient>
+    <linearGradient id="rose" x1=".98" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff"/><stop offset=".21" stop-color="#ffd8f4"/><stop offset=".53" stop-color="#ffaade"/><stop offset=".85" stop-color="#cf8aff"/><stop offset="1" stop-color="#bc7aff"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" x2="1" y1=".3" y2=".5">
+      <stop stop-color="#85caff"/><stop offset=".26" stop-color="#9d97ff"/><stop offset=".49" stop-color="#c1a6ff"/><stop offset=".73" stop-color="#f69ee3"/><stop offset=".93" stop-color="#e7aaff"/><stop offset="1" stop-color="#ab8bff"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2="0">
+      <stop stop-color="#fff" stop-opacity=".1"/><stop offset=".23" stop-color="#fff" stop-opacity=".95"/><stop offset=".52" stop-color="#fff" stop-opacity=".35"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/>
+    </linearGradient>
+    <filter id="soft" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+    <filter id="glint" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <path id="left" d="M-120 150C185 186 203 497 650 563S1380 424 1760 385"/>
+    <path id="right" d="M-120 441C390 398 577 646 1015 545S1410 207 1740 202"/>
+    <path id="curl" d="M-90 304C240 300 405 688 1045 559S1410 397 1700 376"/>
+    <path id="sweep" d="M-100 345C272 358 366 663 1064 572S1468 320 1710 310"/>
+  </defs>
+  <path d="M-80 45C260 143 264 567 835 571S1400 139 1690 113V760H-80Z" fill="url(#veil)" opacity=".58" filter="url(#soft)"/>
+  <path d="M-80 75C240 184 224 570 820 586S1393 203 1680 126C1420 246 1426 494 1040 605S224 530-80 380Z" fill="url(#veil)" opacity=".65"/>
+  <path d="M-100 197C200 214 268 514 703 562S1260 355 1690 335V724H-100Z" fill="url(#silk)" opacity=".54"/>
+  <path d="M-120 150C185 186 203 497 650 563S1380 424 1760 385C1420 428 1240 779 556 615S117 287-120 284Z" fill="url(#iris)" opacity=".84"/>
+  <path d="M-120 441C390 398 577 646 1015 545S1410 207 1740 202C1372 297 1470 554 973 618S400 407-120 441Z" fill="url(#rose)" opacity=".88"/>
+  <use href="#left" stroke="#fff" stroke-width="12" filter="url(#glint)" opacity=".82"/>
+  <use href="#right" stroke="#fff" stroke-width="11" filter="url(#glint)" opacity=".92"/>
+  <use href="#left" stroke="url(#edge)" stroke-width="2"/>
+  <use href="#right" stroke="url(#edge)" stroke-width="2"/>
+  <path d="M-90 304C240 300 405 688 1045 559S1410 397 1700 376V755H-90Z" fill="url(#base)" opacity=".82"/>
+  <path d="M-100 345C272 358 366 663 1064 572S1468 320 1710 310V755H-100Z" fill="url(#base)" opacity=".78"/>
+  <path d="M-80 228C216 282 352 689 1022 577S1450 255 1700 242C1468 332 1514 574 1040 620S266 593-80 228Z" fill="url(#edge)" opacity=".35"/>
+  <use href="#curl" stroke="url(#edge)" stroke-width="2"/>
+  <use href="#sweep" stroke="url(#edge)" stroke-width="18" filter="url(#glint)" opacity=".68"/>
+  <use href="#sweep" stroke="url(#edge)" stroke-width="2"/>
+  <path d="M-80 320C172 343 339 617 796 624S1340 417 1680 276M-100 384C218 391 391 670 933 613S1495 282 1670 302M-90 472C242 239 548 794 1200 538S1475 213 1700 144" stroke="url(#edge)" stroke-width="1.4" opacity=".9"/>
+  <path d="M-80 410C250 355 530 767 1080 556S1480 502 1710 380V770H-80Z" fill="url(#edge)" opacity=".42"/>
+</svg>

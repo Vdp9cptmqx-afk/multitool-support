@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hans" data-page="index" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Multi-tool 实时屏幕翻译</title>
+<meta name="description" content="为 Mac 打造的实时屏幕翻译工具。划区翻译、实时双语字幕、输入与语音翻译、长截屏和录制，尽在菜单栏。">
+<link rel="canonical" href="https://vdp9cptmqx-afk.github.io/multitool-support/">
+<link rel="alternate" hreflang="zh-Hans" href="https://vdp9cptmqx-afk.github.io/multitool-support/">
+<link rel="alternate" hreflang="zh-Hant" href="https://vdp9cptmqx-afk.github.io/multitool-support/zh-Hant/">
+<link rel="alternate" hreflang="en" href="https://vdp9cptmqx-afk.github.io/multitool-support/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Multi-tool">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Multi-tool 实时屏幕翻译">
+<meta property="og:description" content="为 Mac 打造的实时屏幕翻译工具。划区翻译、实时双语字幕、输入与语音翻译、长截屏和录制，尽在菜单栏。">
+<meta property="og:url" content="https://vdp9cptmqx-afk.github.io/multitool-support/">
+<meta property="og:image" content="https://vdp9cptmqx-afk.github.io/multitool-support/assets/icons/fox-512.png">
+<meta property="og:image:alt" content="Multi-tool 九尾狐图标">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/icons/fox-64.png">
+<link rel="apple-touch-icon" href="assets/icons/fox-180.png">
+<script src="assets/js/prefs.js"></script>
+<link rel="stylesheet" href="assets/css/site.css">
+<script defer src="assets/js/site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img width="46" height="46" alt="" src="assets/icons/fox-180.png">Multi-tool</a>
+    <nav id="nav" aria-label="主导航"><a href="index.html" aria-current=page>产品概览</a>
+<a href="guide.html" >使用指南</a>
+<a href="faq.html" >常见问题</a>
+<a href="changelog.html" >更新日志</a>
+<a href="support.html" >技术支持</a>
+<a href="privacy.html" >隐私政策</a></nav>
+    <div class="tools">
+      <details class="language fly">
+        <summary aria-label="选择语言"><svg aria-hidden="true" class="icon i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.3" ry="9.4"/><path d="M3 9h18M3 15h18"/></svg><span>简体中文</span><svg aria-hidden="true" class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="popover"><a href="index.html?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans" aria-current=true>简体中文</a><a href="zh-Hant/index.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant" >繁體中文</a><a href="en/index.html?lang=en" lang="en" hreflang="en" data-lang="en" >English</a></div>
+      </details>
+      <details class="appearance fly">
+        <summary aria-label="外观模式" title="外观模式"><svg aria-hidden="true" class="icon i-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path fill="currentColor" d="M12 2.75a9.25 9.25 0 1 1 0 18.5z" stroke="none"/></svg></summary>
+        <div class="popover"><button type="button" data-mode="system" aria-pressed="false"><svg aria-hidden="true" class="icon i-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path fill="currentColor" d="M12 2.75a9.25 9.25 0 1 1 0 18.5z" stroke="none"/></svg>跟随系统</button><button type="button" data-mode="light" aria-pressed="false"><svg aria-hidden="true" class="icon i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M19 5l-1.5 1.5M5 19l1.5-1.5M19 19l-1.5-1.5"/></svg>浅色</button><button type="button" data-mode="dark" aria-pressed="false"><svg aria-hidden="true" class="icon i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.4A9.1 9.1 0 0 1 9.6 3.2 9.1 9.1 0 1 0 20.8 14.4Z"/></svg>深色</button></div>
+      </details>
+      <button class="hamburger" type="button" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="headline">
+  <div class="waves" aria-hidden="true"></div>
+  <div class="gleams" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="heroCopy wrap">
+    <img class="heroFox" src="assets/icons/fox.webp" alt="Multi-tool 九尾狐" width="156" height="156" fetchpriority="high">
+    <div class="wordmark">Multi-tool</div>
+    <h1 id="headline">打破语言边界，<wbr><span class="gradient">让效率自然发生。</span></h1>
+    <p class="intro">为 Mac 打造的实时屏幕翻译工具，集双语字幕、截屏标注与录屏录音于一体。</p>
+    <div class="actions">
+      <span class="pill store"><svg aria-hidden="true" class="icon i-apple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M17.23 1.1c.12 1.36-.49 2.68-1.21 3.55-.8.94-2.16 1.7-3.42 1.59-.16-1.26.47-2.61 1.19-3.44.83-.96 2.27-1.63 3.44-1.7Zm3.68 7.74c-2.91 1.73-3.06 6.02.41 7.63-.4 1.15-.97 2.31-1.77 3.48-.97 1.4-1.96 2.92-3.53 2.95-1.51.04-1.98-.93-3.75-.93-1.72 0-2.27.91-3.68.97-1.52.06-2.67-1.57-3.66-2.98C2.9 17 1.36 11.61 3.52 8.53c1.06-1.54 2.68-2.3 4.4-2.32 1.5-.02 2.9 1.03 3.82 1.03.9 0 2.65-1.25 4.46-1.1 1.06.05 3.13.41 4.71 2.7Z"/></svg>即将登陆 Mac App Store</span>
+      <a class="pill discover" href="#features">探索功能<svg aria-hidden="true" class="icon i-fall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+    </div>
+    <p class="compatible"><svg aria-hidden="true" class="icon i-display" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2.5"/><path d="M12 17v4m-4 0h8"/></svg>适用于 macOS 15.0 及以上版本</p>
+  </div>
+</section>
+<section class="gallery wrap" id="features" aria-labelledby="features-title">
+  <div class="sectionHeading">
+    <h2 id="features-title">功能亮点</h2>
+    <div class="pager">
+      <button type="button" aria-controls="rail" aria-label="上一项" data-step="-1"><svg aria-hidden="true" class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" aria-controls="rail" aria-label="下一项" data-step="1"><svg aria-hidden="true" class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="rail" id="rail" role="group" tabindex="0" aria-label="功能截图，可横向滚动">
+      <article class="feature f-region" data-detail="读外文网页时，用划区翻译查看一段文字。遇到不断更新的内容，开启实时翻译。选区工具栏还能分别朗读原文和译文。">
+        <div class="cap"><svg aria-hidden="true" class="icon i-region" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7V4a2 2 0 0 1 2-2h3m10 0h3a2 2 0 0 1 2 2v3M2 17v3a2 2 0 0 0 2 2h3m10 0h3a2 2 0 0 0 2-2v-3M6 8h8m-4-2v2m2.5 0c-.4 3.2-2.6 6.1-6.5 8m1.5-5.5 3.5 4m1 3.5 3.1-8 3.2 8m-5-2h4"/></svg><h3>实时屏幕翻译</h3></div>
+        <p>框选屏幕上的文字，译文随画面更新。</p>
+        <div class="shot"><img src="assets/images/region.webp" loading="lazy" width="1600" height="942" alt="旅行手记划区翻译后的界面"></div>
+        <a href="guide.html#selection" class="expand" aria-label="了解实时屏幕翻译"><svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></a>
+      </article>
+      <article class="feature f-captions" data-detail="看视频时，字幕浮在画面上。想再看上一句，打开「字幕记录」。图中使用示例台词，展示真实字幕窗口。">
+        <div class="cap"><svg aria-hidden="true" class="icon i-captions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="4" width="20.8" height="16" rx="4"/><path d="M5.5 12h4m3 0h6m-13 4h8m3 0h2"/></svg><h3>实时双语字幕</h3></div>
+        <p>边听 Mac 播放的语音，边看双语字幕。</p>
+        <div class="shot"><img src="assets/images/captions.webp" loading="lazy" width="1920" height="1080" alt="极光画面上的中英文示例字幕"></div>
+        <a href="guide.html#captions" class="expand" aria-label="了解实时双语字幕"><svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></a>
+      </article>
+      <article class="feature f-input" data-detail="输入翻译和语音翻译共用语言设置。说话时按原文语言转写，校对后再分别复制原文或译文。">
+        <div class="cap"><svg aria-hidden="true" class="icon i-input" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.4" y="1.9" width="7.2" height="12" rx="3.6"/><path d="M4.8 10.5a7.2 7.2 0 0 0 14.4 0M12 18v4m-4 0h8"/></svg><h3>输入与语音翻译</h3></div>
+        <p>打字、粘贴或直接说，停顿后自动翻译。</p>
+        <div class="shot"><img src="assets/images/input.webp" loading="lazy" width="970" height="852" alt="输入翻译窗口中的英文和中文译文"></div>
+        <a href="guide.html#translation" class="expand" aria-label="了解输入与语音翻译"><svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></a>
+      </article>
+      <article class="feature f-mark" data-detail="画框、箭头或文字标出重点，也可把选区贴在桌面上。提取文字和翻译读取标注前的图像，分享前请检查结果。">
+        <div class="cap"><svg aria-hidden="true" class="icon i-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5q0-2 2-2h6M3 13v5q0 2 2 2h6m5 0h3q2 0 2-2v-5M8 16l1-4L19 2l3 3-10 10zM16 5l3 3"/></svg><h3>多功能截屏</h3></div>
+        <p>标注重点，涂抹马赛克，滚动截取长图。</p>
+        <div class="shot"><img src="assets/images/mark.webp" loading="lazy" width="1668" height="972" alt="方框、箭头和马赛克截屏标注"></div>
+        <a href="guide.html#capture" class="expand" aria-label="了解多功能截屏"><svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></a>
+      </article>
+      <article class="feature f-scan" data-detail="把完整的码框进选区。识别结果显示码的类型和内容，复制前可以先核对。">
+        <div class="cap"><svg aria-hidden="true" class="icon i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V3h4m10 0h4v4M3 17v4h4m10 0h4v-4M7 7h3v3H7zm7 0h3v3h-3zm-7 7h3v3H7zm7 0v3h3v-3"/></svg><h3>二维码与条形码</h3></div>
+        <p>一次框选多个码，逐条查看或全部复制。</p>
+        <div class="shot"><img src="assets/images/scan.webp" loading="lazy" width="1060" height="572" alt="二维码和 Code 128 的示例识别结果"></div>
+        <a href="guide.html#codes" class="expand" aria-label="了解二维码与条形码"><svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></a>
+      </article>
+      <article class="feature f-record" data-detail="录制全屏、区域或 App 内容，按需加入麦克风和系统声音。视频保存为 MP4，单独录音为 M4A。图中为录制前的设置。">
+        <div class="cap"><svg aria-hidden="true" class="icon i-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="4"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg><h3>录屏与录音</h3></div>
+        <p>选好画面和声音，立即开始或预约录制。</p>
+        <div class="shot"><img src="assets/images/record.webp" loading="lazy" width="1472" height="960" alt="录制控制台设置示例"></div>
+        <a href="guide.html#recording" class="expand" aria-label="了解录屏与录音"><svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></a>
+      </article>
+      <article class="feature f-menu" data-detail="新用户默认使用 ⌥⇧T 划区翻译、⌥⇧A 多功能截屏。可在「设置 › 快捷键」中更改、清除或恢复默认。">
+        <div class="cap"><svg aria-hidden="true" class="icon i-menuShot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h.2M9.5 9h.2m4.4 0h.2m4.4 0h.2M5 12h.2M9.5 12h.2m4.4 0h.2m4.4 0h.2M8 15h8"/></svg><h3>自定义全局快捷键</h3></div>
+        <p>从菜单栏出发，给常用操作设个快捷键。</p>
+        <div class="shot"><img src="assets/images/menu.webp" loading="lazy" width="704" height="1018" alt="菜单栏面板及两组默认快捷键"></div>
+        <a href="guide.html#settings" class="expand" aria-label="了解自定义全局快捷键"><svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></a>
+      </article>
+  </div>
+  <dialog aria-labelledby="dialogtitle">
+    <button class="dismiss" aria-label="关闭"><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <div class="zoom"></div><h2 id="dialogtitle"></h2><p></p><a class="textlink" href="guide.html">查看使用指南<svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  </dialog>
+</section>
+<section class="story wrap" aria-labelledby="compare-title">
+  <div class="desc">
+    <div class="eyebrow"><svg aria-hidden="true" class="icon i-region" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7V4a2 2 0 0 1 2-2h3m10 0h3a2 2 0 0 1 2 2v3M2 17v3a2 2 0 0 0 2 2h3m10 0h3a2 2 0 0 0 2-2v-3M6 8h8m-4-2v2m2.5 0c-.4 3.2-2.6 6.1-6.5 8m1.5-5.5 3.5 4m1 3.5 3.1-8 3.2 8m-5-2h4"/></svg>划区翻译</div>
+    <h2 id="compare-title">原文译文，<br>原地切换。</h2>
+    <p>按 <kbd>⌥⇧T</kbd> 框选外文，在原位置查看翻译。点一下魔法棒就能切回原文，也可以用系统语音朗读原文或译文。</p>
+    <a class="textlink" href="guide.html#selection">了解翻译选区<svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="comparison">
+    <div class="switcher" role="group" aria-label="对比应用截图">
+      <button data-view="before" aria-pressed="false">原文</button>
+      <button data-view="region" aria-pressed="true">译文</button>
+    </div>
+    <div class="photos"><img src="assets/images/before.webp" loading="lazy" width="1600" height="942" alt="英文旅行手记原文"><img src="assets/images/region.webp" loading="lazy" width="1600" height="942" alt="旅行手记划区翻译后的界面"></div>
+  </div>
+</section>
+<section class="info">
+  <div class="wrap columns">
+    <div><svg aria-hidden="true" class="icon i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></svg><h2>隐私由你掌控</h2>
+    <p>屏幕文字识别和翻译在 Mac 上完成。语音转写默认在本机进行。仅当你允许在线识别且本机识别不可用时，音频才可能发送给 Apple。</p><a class="textlink" href="privacy.html">阅读隐私政策<svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    <div><svg aria-hidden="true" class="icon i-display" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2.5"/><path d="M12 17v4m-4 0h8"/></svg><h2>为 Mac 打造</h2>
+    <p>支持搭载 Apple 芯片或 Intel 处理器、运行 macOS 15.0 或更高版本的 Mac。计划在 Mac App Store 一次性买断，支持的语言因系统而异。</p><a class="textlink" href="support.html">获取技术支持<svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+  </div>
+</section></main>
+<footer><div class="wrap">
+  <div class="bottom"><a class="brand" href="index.html"><img width="46" height="46" alt="" src="assets/icons/fox-64.png">Multi-tool</a><nav aria-label="页脚"><a href="guide.html">使用指南</a><a href="faq.html">常见问题</a><a href="support.html">技术支持</a><a href="changelog.html">更新日志</a><a href="privacy.html">隐私政策</a></nav></div>
+  <div class="credits"><span>© 2026 Multi-tool</span><a href="#top">回到顶部 ↑</a></div>
+</div></footer>
+</body>
+</html>

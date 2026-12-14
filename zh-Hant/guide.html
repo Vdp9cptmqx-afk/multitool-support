@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant" data-page="guide" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>使用指南 · Multi-tool 即時螢幕翻譯</title>
+<meta name="description" content="在 Mac 上使用劃區翻譯、即時字幕、截圖、錄製、選取範圍工具與快速鍵。">
+<link rel="canonical" href="https://vdp9cptmqx-afk.github.io/multitool-support/zh-Hant/guide.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://vdp9cptmqx-afk.github.io/multitool-support/guide.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://vdp9cptmqx-afk.github.io/multitool-support/zh-Hant/guide.html">
+<link rel="alternate" hreflang="en" href="https://vdp9cptmqx-afk.github.io/multitool-support/en/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Multi-tool">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="使用指南 · Multi-tool 即時螢幕翻譯">
+<meta property="og:description" content="在 Mac 上使用劃區翻譯、即時字幕、截圖、錄製、選取範圍工具與快速鍵。">
+<meta property="og:url" content="https://vdp9cptmqx-afk.github.io/multitool-support/zh-Hant/guide.html">
+<meta property="og:image" content="https://vdp9cptmqx-afk.github.io/multitool-support/assets/icons/fox-512.png">
+<meta property="og:image:alt" content="Multi-tool 九尾狐圖示">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/icons/fox-64.png">
+<link rel="apple-touch-icon" href="../assets/icons/fox-180.png">
+<script src="../assets/js/prefs.js"></script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src="../assets/js/site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img width="46" height="46" alt="" src="../assets/icons/fox-180.png">Multi-tool</a>
+    <nav id="nav" aria-label="主導航"><a href="index.html" >產品概覽</a>
+<a href="guide.html" aria-current=page>使用指南</a>
+<a href="faq.html" >常見問題</a>
+<a href="changelog.html" >更新日誌</a>
+<a href="support.html" >技術支援</a>
+<a href="privacy.html" >隱私政策</a></nav>
+    <div class="tools">
+      <details class="language fly">
+        <summary aria-label="選擇語言"><svg aria-hidden="true" class="icon i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.3" ry="9.4"/><path d="M3 9h18M3 15h18"/></svg><span>繁體中文</span><svg aria-hidden="true" class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="popover"><a href="../guide.html?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans" >简体中文</a><a href="../zh-Hant/guide.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant" aria-current=true>繁體中文</a><a href="../en/guide.html?lang=en" lang="en" hreflang="en" data-lang="en" >English</a></div>
+      </details>
+      <details class="appearance fly">
+        <summary aria-label="外觀模式" title="外觀模式"><svg aria-hidden="true" class="icon i-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path fill="currentColor" d="M12 2.75a9.25 9.25 0 1 1 0 18.5z" stroke="none"/></svg></summary>
+        <div class="popover"><button type="button" data-mode="system" aria-pressed="false"><svg aria-hidden="true" class="icon i-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path fill="currentColor" d="M12 2.75a9.25 9.25 0 1 1 0 18.5z" stroke="none"/></svg>跟隨系統</button><button type="button" data-mode="light" aria-pressed="false"><svg aria-hidden="true" class="icon i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M19 5l-1.5 1.5M5 19l1.5-1.5M19 19l-1.5-1.5"/></svg>淺色</button><button type="button" data-mode="dark" aria-pressed="false"><svg aria-hidden="true" class="icon i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.4A9.1 9.1 0 0 1 9.6 3.2 9.1 9.1 0 1 0 20.8 14.4Z"/></svg>深色</button></div>
+      </details>
+      <button class="hamburger" type="button" aria-label="導航選單" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="docHeader">
+  <div class="wrap">
+    <div class="eyebrow"><svg aria-hidden="true" class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Multi-tool 即時螢幕翻譯</div>
+    <h1>使用指南</h1><p>從選單列選好語言，用兩組預設快速鍵開始。</p>
+  </div>
+</div>
+<div class="wrap docGrid">
+  <nav class="contents" aria-label="本頁目錄"><strong>本頁目錄</strong><a href="#translation">翻譯</a><a href="#capture">截圖與標註</a><a href="#recording">螢幕錄製與錄音</a><a href="#selection">翻譯選取範圍</a><a href="#settings">應用程式設定</a></nav>
+  <article class="prose"><section id="translation"><h2>翻譯</h2>
+<p>點按選單列的 Multi-tool，先在頂部選擇原文和譯文語言。初次使用請到「設定 › 翻譯」下載語言套件。以下是新使用者的預設組合鍵。</p><h3>翻譯螢幕上的文字</h3><ol><li>按 <kbd>⌥⇧T</kbd> 啟動「劃區翻譯」。拖出矩形，或將游標移到視窗上，反白後按一下。按 Esc 或點右鍵取消。</li><li>鬆手後查看覆蓋在原文位置的譯文。點工具列的魔法棒撤銷翻譯，再點可重新翻譯。</li><li>內容會變化時，點「即時翻譯」。還沒有選取範圍時請拖曳劃區。點「暫停即時翻譯」暫停更新。</li></ol><h3>輸入與語音</h3><p>「輸入翻譯」支援輸入或貼上，停頓後自動翻譯。「語音翻譯」在獲得許可後開始聽寫，請使用所選原文語言說話。按 <kbd>⇧⌘M</kbd> 控制麥克風，<kbd>⌘↩</kbd> 立即翻譯，<kbd>⌘1</kbd> 複製原文，<kbd>⌘2</kbd> 複製譯文。關閉視窗會清除草稿。</p><h3 id="captions">即時雙語字幕</h3><p>播放帶有人聲的影片，點「開啟即時雙語字幕」。字幕會在螢幕上顯示來自系統音訊的原文和譯文。點「關閉即時雙語字幕」結束。打開「字幕記錄」回看或複製全部譯文，需要跨會話保留時再開啟「保留翻譯內容」。</p><figure><img src="../assets/images/history.webp" loading="lazy" width="1140" height="950" alt="字幕記錄視窗，使用示例台詞演示"><figcaption>字幕記錄視窗，使用示例台詞演示</figcaption></figure></section>
+<section id="capture"><h2>截圖與標註</h2>
+<p>按 <kbd>⌥⇧A</kbd> 打開多功能截圖，按一下視窗或拖出選取範圍。只想預覽截圖時，可從選單列使用「快速截圖」。</p><ul><li><kbd>V</kbd> 移動，<kbd>R</kbd> 矩形，<kbd>O</kbd> 橢圓，<kbd>A</kbd> 箭頭，<kbd>B</kbd> 畫筆，<kbd>M</kbd> 塗抹馬賽克，<kbd>T</kbd> 文字。</li><li><kbd>1–4</kbd> 選色，<kbd>5–7</kbd> 調整線寬或筆刷，<kbd>⌘Z</kbd> 撤銷。<kbd>⌘S</kbd> 儲存，<kbd>⌘C</kbd> 或Return 鍵複製，<kbd>Esc</kbd> 取消。</li><li><kbd>E</kbd> 提取文字到剪貼簿，<kbd>L</kbd> 翻譯。兩者都會讀取標註前的畫面，馬賽克下的文字也可能被辨識。</li><li><kbd>P</kbd> 貼圖，方向鍵移動，按住 ⇧ 加速，用 + / − 縮放，Esc 關閉。</li></ul><h3>捲動長截圖</h3><p>從選單列選擇「長截圖」，或在多功能截圖選取範圍內按 <kbd>G</kbd>。保持游標在目標區域內，緩慢向下捲動。可隱藏或顯示即時預覽。按Return 鍵查看結果，Esc 取消。預覽裡用 ⌘0 適合視窗，⌘1 實際大小，⌘E 提取文字，⌘C 複製，⌘S 儲存。</p><figure><img src="../assets/images/long.webp" loading="lazy" width="1220" height="1234" alt="捲動接合後的長截圖預覽"><figcaption>捲動接合後的長截圖預覽</figcaption></figure><h3 id="codes">行動條碼與條碼</h3><p>選「辨識行動條碼與條碼」，框入一個或多個完整的碼。選擇結果後按 <kbd>⌘C</kbd> 複製一項，按 <kbd>⇧⌘C</kbd> 複製全部。</p></section>
+<section id="recording"><h2>螢幕錄製與錄音</h2>
+<ol><li>打開「錄製面板」，選擇全螢幕錄製、自訂區域、視窗區域、App 內容或聲音錄製。選擇目標顯示器或 App，按需框選取範圍域或點選視窗。</li><li>「視窗區域」會固定錄製開始時的螢幕範圍，其他視窗遮擋時也會入鏡。「App 內容」用於錄製目標 App 在所選顯示器上的視窗。</li><li>在「音訊輸入」選擇麥克風或打開「系統聲音」，也可同時啟用。單獨錄音至少開啟一項。錄製影片時可選解析度、影格率、點擊縮放與顯示本應用程式快速鍵。</li><li>設定倒計時、時長或預約開始時間。點「開始錄製」「預約錄製」或按 <kbd>⌘↩</kbd>。透過控制條或選單列暫停、繼續、停止並儲存。</li><li>選定位置儲存 MP4 影片或 M4A 錄音。取消儲存視窗後，可從選單列重新儲存。確認放棄會清理本次暫存錄製。</li></ol><figure><img src="../assets/images/record.webp" loading="lazy" width="1472" height="960" alt="錄製前的設定介面，示例未啟動錄製"><figcaption>錄製前的設定介面，示例未啟動錄製</figcaption></figure></section>
+<section id="selection"><h2>翻譯選取範圍</h2>
+<p>拖動邊框移動選取範圍，拖動控制點調整大小。看不到邊框時，到「設定 › 通用」開啟「顯示選取範圍邊框與拖曳控制點」。</p><ul><li>點「朗讀原文」或「朗讀譯文」播放對應文本，再點同一按鈕停止。缺少聲音時，檢查所選語言是否有可用的 macOS 系統語音。</li><li>選擇「複製原文」「複製譯文」或「匯出選取範圍圖片（含譯文）」。儲存圖片時可選擇同時拷貝到剪貼簿。</li><li>使用關閉按鈕、Esc 或在選取範圍內點右鍵關閉選取範圍。</li></ul></section>
+<section id="settings"><h2>應用程式設定</h2>
+<p>「通用」可選擇跟隨系統、淺色或深色，管理登入時啟動、選取範圍邊框與線上辨識。「翻譯」管理語言套件，「權限」查看系統授權。</p><h3>自訂全域快速鍵</h3><p>在「設定 › 快速鍵」中，按翻譯、截圖、螢幕錄製與錄音、翻譯選取範圍和應用程式分類找到操作，點按鍵位後輸入新組合。點旁邊的清除按鈕解除綁定。除劃區翻譯和多功能截圖外，其他全域操作預設未設定。視窗內快速鍵只在相應介面有效。</p><p><a href="support.html#shortcuts">解決快速鍵衝突</a></p></section>
+  </article>
+</div></main>
+<footer><div class="wrap">
+  <div class="bottom"><a class="brand" href="index.html"><img width="46" height="46" alt="" src="../assets/icons/fox-64.png">Multi-tool</a><nav aria-label="頁腳"><a href="guide.html">使用指南</a><a href="faq.html">常見問題</a><a href="support.html">技術支援</a><a href="changelog.html">更新日誌</a><a href="privacy.html">隱私政策</a></nav></div>
+  <div class="credits"><span>© 2026 Multi-tool</span><a href="#top">回到頂部 ↑</a></div>
+</div></footer>
+</body>
+</html>
