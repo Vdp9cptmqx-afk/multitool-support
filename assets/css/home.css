@@ -947,6 +947,7 @@ html[data-theme="light"] .orb {
   font-size: clamp(15.5px, 1.3vw, 17.5px);
   color: var(--text-2);
   line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .hero-actions {
@@ -1656,6 +1657,7 @@ html[data-theme="dark"] .overlay-link {
   position: relative;
   min-height: 470px;
   overflow: hidden;
+  -webkit-user-select: none;
   user-select: none;
   touch-action: none;
   background: var(--bg-solid);
@@ -2010,6 +2012,7 @@ html[data-theme="light"] .selection-glass {
   overflow: hidden;
   border: 1px solid var(--border);
   aspect-ratio: 16 / 9.4;
+  -webkit-user-select: none;
   user-select: none;
   touch-action: none;
 }
@@ -4778,6 +4781,9 @@ html[data-theme="light"] .ap-status-msg {
   }
   .hero-title {
     font-size: clamp(1.95rem, 8.2vw, 2.55rem);
+  }
+  .hero-desc {
+    font-size: clamp(14px, 4.1vw, 15.5px);
   }
   .nowrap-end {
     white-space: normal;
