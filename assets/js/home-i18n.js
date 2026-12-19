@@ -34,7 +34,7 @@
       toast_lang_switched: '语言已切换：{name}',
 
       // Hero
-      hero_eyebrow: 'macOS 15.0+ · Apple 芯片 / Intel · 1.14.70（Build 116）',
+      hero_eyebrow: 'macOS\u00A015.0+ · Apple\u00A0芯片\u00A0/\u00A0Intel · 1.14.70（Build\u00A0116）',
       hero_fox_sub: 'Mac 菜单栏效率工具',
       hero_title_1: '屏幕上的外文，',
       hero_title_2: '原地看懂。',
@@ -331,7 +331,7 @@
       toast_theme_light: '已切換到淺色',
       toast_lang_switched: '語言已切換：{name}',
 
-      hero_eyebrow: 'macOS 15.0+ · Apple 晶片 / Intel · 1.14.70（Build 116）',
+      hero_eyebrow: 'macOS\u00A015.0+ · Apple\u00A0晶片\u00A0/\u00A0Intel · 1.14.70（Build\u00A0116）',
       hero_fox_sub: 'Mac 選單列效率工具',
       hero_title_1: '螢幕上的外文，',
       hero_title_2: '原地看懂。',
@@ -618,7 +618,7 @@
       toast_theme_light: 'Light appearance',
       toast_lang_switched: 'Language: {name}',
 
-      hero_eyebrow: 'macOS 15.0+ · Apple silicon & Intel · 1.14.70 (Build 116)',
+      hero_eyebrow: 'macOS\u00A015.0+ · Apple\u00A0silicon\u00A0&\u00A0Intel · 1.14.70\u00A0(Build\u00A0116)',
       hero_fox_sub: 'Menu bar toolkit for Mac',
       hero_title_1: 'Read anything',
       hero_title_2: 'right on screen.',
@@ -905,7 +905,7 @@
       toast_theme_light: 'ライト表示',
       toast_lang_switched: '言語：{name}',
 
-      hero_eyebrow: 'macOS 15.0+ · Apple Silicon / Intel · 1.14.70 (Build 116)',
+      hero_eyebrow: 'macOS\u00A015.0+ · Apple\u00A0Silicon\u00A0/\u00A0Intel · 1.14.70\u00A0(Build\u00A0116)',
       hero_fox_sub: 'Mac メニューバー効率化ツール',
       hero_title_1: '画面の外国語を、',
       hero_title_2: 'その場で読む。',
