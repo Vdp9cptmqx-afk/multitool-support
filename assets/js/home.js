@@ -38,7 +38,12 @@
   function syncThemeUI() {
     const mode = document.documentElement.getAttribute('data-theme') || 'dark';
     isLightTheme = mode === 'light';
-    if (themeLabel) themeLabel.textContent = isLightTheme ? t('theme_light') : t('theme_dark');
+    const nextLbl = isLightTheme ? t('theme_light') : t('theme_dark');
+    if (themeLabel) themeLabel.textContent = nextLbl;
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-label', nextLbl);
+      themeBtn.setAttribute('title', nextLbl);
+    }
   }
   syncThemeUI();
 
@@ -72,19 +77,141 @@
     });
   }
 
-  // ---------- 2. Mobile Navigation ----------
+  // ---------- 2. Navigation Dropdowns & Mobile Drawer ----------
   const mobileBtn = $('#mobile-menu-btn');
   const navLinks = $('#nav-links');
+  const navDropdowns = $$('[data-nav-dropdown]');
+  const isMobileNav = () => window.innerWidth <= 820;
+
+  function setDropdownOpen(dd, open, restoreFocus = false) {
+    if (!dd) return;
+    const trigger = $('.nav-dropdown-trigger', dd);
+    dd.classList.toggle('is-open', open);
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', String(open));
+      if (!open && restoreFocus) trigger.focus();
+    }
+  }
+
+  function closeAllDropdowns(except = null) {
+    navDropdowns.forEach((dd) => {
+      if (dd !== except) setDropdownOpen(dd, false);
+    });
+  }
+
+  function closeMobileDrawer() {
+    if (navLinks?.classList.contains('is-open')) {
+      navLinks.classList.remove('is-open');
+      mobileBtn?.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  navDropdowns.forEach((dd) => {
+    const trigger = $('.nav-dropdown-trigger', dd);
+    const menu = $('.nav-dropdown-menu', dd);
+    if (!trigger || !menu) return;
+    let hoverTimer = null;
+
+    dd.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || isMobileNav()) return;
+      clearTimeout(hoverTimer);
+      window.dispatchEvent(new CustomEvent('mt-close-menus', { detail: { except: dd } }));
+      closeAllDropdowns(dd);
+      setDropdownOpen(dd, true);
+    });
+    dd.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse' || isMobileNav()) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => setDropdownOpen(dd, false), 140);
+    });
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !dd.classList.contains('is-open');
+      if (willOpen) {
+        window.dispatchEvent(new CustomEvent('mt-close-menus', { detail: { except: dd } }));
+        closeAllDropdowns(dd);
+      }
+      setDropdownOpen(dd, willOpen);
+    });
+
+    trigger.addEventListener('keydown', (e) => {
+      const items = $$('a[role="menuitem"]', menu);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        window.dispatchEvent(new CustomEvent('mt-close-menus', { detail: { except: dd } }));
+        closeAllDropdowns(dd);
+        setDropdownOpen(dd, true);
+        items[0]?.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        closeAllDropdowns(dd);
+        setDropdownOpen(dd, true);
+        items[items.length - 1]?.focus();
+      } else if (e.key === 'Escape' && dd.classList.contains('is-open')) {
+        e.preventDefault();
+        setDropdownOpen(dd, false, true);
+      }
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      const items = $$('a[role="menuitem"]', menu);
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        items[(idx + 1) % items.length]?.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        items[(idx - 1 + items.length) % items.length]?.focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        items[0]?.focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        items[items.length - 1]?.focus();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        setDropdownOpen(dd, false, true);
+      }
+    });
+
+    dd.addEventListener('focusout', () => {
+      requestAnimationFrame(() => {
+        if (!dd.contains(document.activeElement) && !isMobileNav()) {
+          setDropdownOpen(dd, false);
+        }
+      });
+    });
+  });
+
+  window.addEventListener('mt-close-menus', (ev) => {
+    const except = ev.detail?.except;
+    closeAllDropdowns(except instanceof Element ? except : null);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest?.('[data-nav-dropdown]')) closeAllDropdowns();
+  });
+
   if (mobileBtn && navLinks) {
-    mobileBtn.addEventListener('click', () => {
+    mobileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.dispatchEvent(new CustomEvent('mt-close-menus', { detail: { except: 'drawer' } }));
       const open = navLinks.classList.toggle('is-open');
       mobileBtn.setAttribute('aria-expanded', String(open));
+      if (!open) closeAllDropdowns();
     });
     $$('#nav-links a').forEach((a) => {
       a.addEventListener('click', () => {
-        navLinks.classList.remove('is-open');
-        mobileBtn.setAttribute('aria-expanded', 'false');
+        closeAllDropdowns();
+        closeMobileDrawer();
       });
+    });
+    document.addEventListener('click', (e) => {
+      if (isMobileNav() && navLinks.classList.contains('is-open') && !e.target.closest?.('.topbar')) {
+        closeAllDropdowns();
+        closeMobileDrawer();
+      }
     });
   }
 
@@ -367,7 +494,7 @@
       'linear-gradient(120deg, #ee72be, #ff8f70, #8b6cff)',
       'linear-gradient(120deg, #8b6cff, #ee72be, #ff4f78)'
     ];
-    const tags = ['⌥⇧T', 'LIVE', '⌥⇧A', 'MP4'];
+    const tags = ['⌥⇧T', '', '⌥⇧A', ''];
     const hrefs = ['#translator-lab', '#captions-lab', '#studio-lab', '#studio-lab'];
     return {
       title: t(`${k}_win`),
@@ -393,7 +520,10 @@
     });
     stickySlides.forEach((s, i) => s.classList.toggle('is-active', i === index));
     if (stickyTitle) stickyTitle.textContent = ch.title;
-    if (stickyTag) stickyTag.textContent = ch.tag;
+    if (stickyTag) {
+      stickyTag.textContent = ch.tag;
+      stickyTag.hidden = !ch.tag;
+    }
     if (slideAmbientGlow) slideAmbientGlow.style.background = ch.glow;
     if (slideCaptionText) slideCaptionText.textContent = ch.caption;
     if (slideCaptionLink) {
@@ -426,8 +556,11 @@
   ];
   let lastTintStage = -1;
 
-  const navAnchors = $$('#nav-links a');
-  const sectionEls = navAnchors.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+  const navAnchors = $$('#nav-links a[href^="#"]');
+  const featuresTrigger = $('#nav-features-trigger');
+  const featureSectionIds = new Set(['showcase', 'translator-lab', 'input-lab', 'captions-lab', 'studio-lab', 'longshot-lab']);
+  const sectionEls = ['#showcase', '#translator-lab', '#input-lab', '#captions-lab', '#studio-lab', '#longshot-lab', '#pricing']
+    .map((sel) => $(sel)).filter(Boolean);
 
   // Cached layout geometry — ZERO layout reads inside scroll frames!
   const metrics = {
@@ -497,6 +630,9 @@
     if (currentNav !== lastNavId) {
       lastNavId = currentNav;
       navAnchors.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === currentNav));
+      if (featuresTrigger) {
+        featuresTrigger.classList.toggle('is-active', featureSectionIds.has(currentNav.replace('#', '')));
+      }
     }
 
     // Hero scroll-driven window morphing (only while visible)
@@ -994,12 +1130,38 @@
     }
   };
   let inputReversed = false;
+  // Real screenshot toggle (原文 / 译文) in #translator-lab
+  const tlabShotBefore = $('#tlab-shot-before');
+  const tlabShotAfter = $('#tlab-shot-after');
+  const tlabScanBeam = $('#tlab-scan-beam');
+  const tlabShotBtns = $$('[data-tlab-shot]');
+  if (tlabShotBefore && tlabShotAfter && tlabShotBtns.length) {
+    tlabShotBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const showAfter = btn.dataset.tlabShot === 'after';
+        tlabShotAfter.classList.toggle('is-active', showAfter);
+        tlabShotBefore.classList.toggle('is-active', !showAfter);
+        tlabShotBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        if (tlabScanBeam && !prefersReducedMotion) {
+          tlabScanBeam.classList.remove('is-scanning');
+          void tlabScanBeam.offsetWidth;
+          tlabScanBeam.classList.add('is-scanning');
+        }
+      });
+    });
+  }
+
   const inputSource = $('#input-source');
   const inputResult = $('#input-result');
   const inputSrcBadge = $('#input-src-badge');
   const inputDstBadge = $('#input-dst-badge');
 
   function updateInputTranslation() {
+    if (!inputSource || !inputResult) return;
     const val = (inputSource.value || '').trim();
     const matched = Object.values(presets).find((p) => val === p.en || val === p.zh);
     if (matched) {
@@ -1101,6 +1263,7 @@
   const capBars = $('#caption-bars');
 
   function renderCaptionHistory() {
+    if (!capHistoryList) return;
     const list = captionScripts[capLang];
     capHistoryList.innerHTML = list.map((item, i) => `
       <button type="button" class="hist-item${i === capIdx ? ' is-active' : ''}" data-cidx="${i}">
@@ -1118,6 +1281,7 @@
   }
 
   function showCaption(idx) {
+    if (!floatingCaption || !capPrimary || !capSecondary) return;
     const list = captionScripts[capLang];
     const item = list[idx % list.length];
     floatingCaption.classList.add('is-swapping');
@@ -1131,7 +1295,7 @@
 
   function scheduleCaption() {
     clearInterval(capTimer);
-    if (!capPlaying || !captionsInView || document.hidden) return;
+    if (!floatingCaption || !capPlaying || !captionsInView || document.hidden) return;
     capTimer = setInterval(() => {
       capIdx = (capIdx + 1) % captionScripts[capLang].length;
       showCaption(capIdx);
@@ -1376,6 +1540,7 @@
   }
 
   function updateRecSummary() {
+    if (!recSummaryMain || !recRes || !recFps) return;
     if (recMode === '声音录制') {
       recSummaryMain.textContent = 'M4A · 48 kHz 无损音频';
     } else {
@@ -1835,14 +2000,12 @@
   // Run initial dynamic sync so browser's system language applies cleanly on first load!
   syncDynamicLanguage({ lang: window.MTI18N?.getLang(), pref: window.MTI18N?.getPref(), notify: false });
 
-  // Global Escape key handler for Lightbox & Mobile menu
+  // Global Escape key handler for Lightbox, Dropdowns & Mobile menu
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (lightbox?.open) lightbox.close();
-      if (navLinks?.classList.contains('is-open')) {
-        navLinks.classList.remove('is-open');
-        mobileBtn?.setAttribute('aria-expanded', 'false');
-      }
+      closeAllDropdowns();
+      closeMobileDrawer();
     }
   });
 })();
