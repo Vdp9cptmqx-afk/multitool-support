@@ -56,37 +56,6 @@
     requestAnimationFrame(moveHalo);
   }
 
-  /* ---------- Semantic License State Light Switcher ---------- */
-  const pricingSec = document.getElementById('pricing');
-  const semanticNote = document.getElementById('semantic-status-note');
-  const semanticPills = Array.from(document.querySelectorAll('[data-lic-state]'));
-  let activeLicState = 'notStarted';
-  const SEMANTIC_NOTE_KEYS = {
-    notStarted: 'sem_note_not',
-    trialActive: 'sem_note_active',
-    trialExpired: 'sem_note_expired',
-    unlocked: 'sem_note_unlocked',
-  };
-
-  function syncSemanticNote() {
-    if (semanticNote) semanticNote.textContent = tr(SEMANTIC_NOTE_KEYS[activeLicState] || 'sem_note_not');
-  }
-
-  semanticPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const state = pill.getAttribute('data-lic-state');
-      if (!state || !pricingSec) return;
-      activeLicState = state;
-      pricingSec.setAttribute('data-license-state', state);
-      semanticPills.forEach((p) => {
-        const active = p === pill;
-        p.classList.toggle('is-active', active);
-        p.setAttribute('aria-selected', String(active));
-      });
-      syncSemanticNote();
-    });
-  });
-
   /* ---------- Utilities ---------- */
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
@@ -1306,7 +1275,6 @@
       b.setAttribute('aria-label', curTheme === 'dark' ? tr('theme_to_light') : tr('theme_to_dark'));
     });
     if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-label', tr('nav_menu_aria'));
-    syncSemanticNote();
     syncLivePlayUI();
     renderLivePair(liveIndex, false);
     renderJournal(false);

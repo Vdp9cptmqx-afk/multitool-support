@@ -2321,24 +2321,6 @@ html[data-theme="light"] .icon-sun { display: block; }
   overflow: hidden;
 }
 
-.pricing-section[data-license-state="trialActive"] {
-  --sem-glow: rgba(94, 184, 236, 0.22);
-  --sem-glow-2: rgba(79, 146, 255, 0.12);
-  --sem-accent: var(--state-ice);
-}
-
-.pricing-section[data-license-state="trialExpired"] {
-  --sem-glow: rgba(164, 126, 223, 0.22);
-  --sem-glow-2: rgba(139, 108, 255, 0.11);
-  --sem-accent: var(--state-lavender);
-}
-
-.pricing-section[data-license-state="unlocked"] {
-  --sem-glow: rgba(233, 199, 136, 0.22);
-  --sem-glow-2: rgba(214, 174, 104, 0.11);
-  --sem-accent: var(--state-gold);
-}
-
 .pricing-semantic-aura {
   position: absolute;
   inset: 0;
@@ -2386,70 +2368,12 @@ html[data-theme="light"] .icon-sun { display: block; }
   font-size: clamp(0.98rem, 1.45vw, 1.08rem);
 }
 
-/* Compact 4-state semantic light switcher */
-.semantic-state-bar {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px;
-  margin-top: 24px;
-  padding: 4px;
-  border-radius: 999px;
-  border: 1px solid var(--hairline-strong);
-  background: var(--surface-subtle);
-}
-
-.semantic-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 30px;
-  padding: 0 13px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink-secondary);
-  font-size: 12.5px;
-  font-weight: 500;
-  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.semantic-pill.is-active {
-  background: var(--surface-active);
-  color: var(--ink);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
-}
-
-.sw-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.sw-aurora { background: var(--aurora-grad); }
-.sw-ice { background: var(--state-ice); }
-.sw-lavender { background: var(--state-lavender); }
-.sw-gold { background: var(--state-gold); }
-
-.semantic-status-note {
-  margin: 12px auto 0;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--sem-accent);
-  transition: color 0.3s ease;
-}
-
-html[data-theme="light"] .pricing-section[data-license-state="unlocked"] {
-  --sem-accent: #9a7428;
-}
 
 .pricing-pillars {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0;
-  margin: 32px 0 38px;
+  margin: 38px 0 38px;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
 }
