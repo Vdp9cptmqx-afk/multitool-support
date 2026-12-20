@@ -41,7 +41,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/css/home.css?v=min10">
+  <link rel="stylesheet" href="./assets/css/home.css?v=core3">
 </head>
 <body id="top">
   <a class="skip" href="#main">跳至正文</a>
@@ -79,7 +79,8 @@
             <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-dropdown-menu" id="nav-features-menu" role="menu">
-            <a href="#translator-lab" role="menuitem" data-i18n="nav_screen_tr">屏幕翻译</a>
+            <a href="#live-lab" role="menuitem" data-i18n="nav_live_tr">实时翻译</a>
+            <a href="#translator-lab" role="menuitem" data-i18n="nav_screen_tr">划区翻译</a>
             <a href="#input-lab" role="menuitem" data-i18n="nav_input">输入与语音翻译</a>
             <a href="#captions-lab" role="menuitem" data-i18n="nav_captions">双语字幕</a>
             <a href="#studio-lab" role="menuitem" data-i18n="nav_studio">截屏与录屏</a>
@@ -351,31 +352,158 @@
     </section>
 
     <!-- ==================== SECTION 1: REGION TRANSLATION ==================== -->
+    <section class="lab-section section-pad" id="live-lab" aria-labelledby="live-lab-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="live-lab-title">
+            <span data-i18n="live_title_1">实时</span><span class="aurora-text" data-i18n="live_title_2">翻译。</span>
+          </h2>
+          <p class="section-subtitle" data-i18n="live_sub">Mac 大屏动态呈现译文，流光平滑过渡，随时暂停细看。</p>
+        </div>
+
+        <div class="mac-display-shell">
+          <div class="mac-bezel">
+            <div class="mac-camera" aria-hidden="true"></div>
+            <div class="mac-screen">
+              <div class="mac-screen-bar">
+                <div class="mac-bar-left">
+                  <div class="traffic-lights" aria-hidden="true">
+                    <span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span>
+                  </div>
+                  <span class="mac-live-pill" id="mac-live-pill">
+                    <i class="live-dot" aria-hidden="true"></i>
+                    <span id="mac-live-status" data-i18n="live_status_on">实时翻译中</span>
+                  </span>
+                </div>
+                <div class="mac-bar-controls">
+                  <button type="button" class="mac-ctrl-btn is-active" data-live-lang="en" aria-pressed="true" data-i18n="clab_pair_enzh">英 → 中</button>
+                  <button type="button" class="mac-ctrl-btn" data-live-lang="ja" aria-pressed="false" data-i18n="clab_pair_jazh">日 → 中</button>
+                  <button type="button" class="mac-ctrl-btn" id="live-pause-btn" data-i18n="live_pause">暂停翻译</button>
+                </div>
+              </div>
+
+              <div class="mac-article-stage">
+                <div class="live-shimmer-beam" id="live-shimmer-beam" aria-hidden="true"></div>
+                <div class="live-line-group" id="live-line-group" aria-live="polite">
+                  <div class="live-line">
+                    <span class="ll-src">The aurora ripples quietly across the winter fjord.</span>
+                    <span class="ll-zh">极光在冬日峡湾上空缓缓流淌。</span>
+                  </div>
+                  <div class="live-line">
+                    <span class="ll-src">Stay in your current window — translated lines follow in place.</span>
+                    <span class="ll-zh">无需切换窗口，译文随画面原地更新。</span>
+                  </div>
+                  <div class="live-line">
+                    <span class="ll-src">Pause anytime to read carefully or copy a sentence.</span>
+                    <span class="ll-zh">随时暂停，细看内容或复制原句。</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mac-scene-dots" role="group" aria-label="实时翻译">
+                <button type="button" class="mac-scene-dot is-active" aria-label="1" aria-pressed="true"></button>
+                <button type="button" class="mac-scene-dot" aria-label="2" aria-pressed="false"></button>
+                <button type="button" class="mac-scene-dot" aria-label="3" aria-pressed="false"></button>
+              </div>
+            </div>
+          </div>
+          <div class="mac-stand-neck" aria-hidden="true"></div>
+          <div class="mac-stand-base" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="lab-section section-pad" id="translator-lab" aria-labelledby="translator-lab-title">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title" id="translator-lab-title">
             <span data-i18n="tlab_title_1">框选即译，</span><span class="aurora-text" data-i18n="tlab_title_2">原文随切。</span>
           </h2>
-          <p class="section-subtitle" data-i18n="tlab_sub">框选屏幕文字，译文原地显示。</p>
+          <p class="section-subtitle" data-i18n="tlab_sub">左侧拖动选区原地翻译，右侧滑动对比实机截图。</p>
         </div>
 
-        <div class="region-shot-solo">
-          <div class="region-shot-card glass-window spotlight-card">
+        <div class="tr-dual-grid">
+          <div class="doc-stage glass-window spotlight-card" id="doc-stage">
+            <div class="doc-stage-bar">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span>
+              </div>
+              <div class="mode-segment" role="group" aria-label="划区翻译">
+                <button type="button" class="seg-btn" data-trans-mode="original" aria-pressed="false" data-i18n="tlab_mode_orig">原文</button>
+                <button type="button" class="seg-btn is-active" data-trans-mode="translated" aria-pressed="true" data-i18n="tlab_mode_trans">译文</button>
+                <button type="button" class="seg-btn" data-trans-mode="bilingual" aria-pressed="false" data-i18n="tlab_mode_bi">双语对照</button>
+              </div>
+            </div>
+
+            <div class="doc-banner">
+              <div class="doc-banner-content">
+                <h3>The Northern Lights</h3>
+              </div>
+              <span class="doc-drag-badge" data-i18n="tlab_drag_badge">拖拽选区</span>
+            </div>
+
+            <div class="doc-body" id="doc-body">
+              <div class="doc-paragraph" data-block="p1">
+                <p id="doc-text-p1">It is a clear winter night. A narrow path leads us quietly toward the frozen lake.</p>
+              </div>
+              <div class="doc-paragraph" data-block="p2">
+                <p id="doc-text-p2">Ribbons of emerald and violet shimmer overhead, mirrored across the silent water.</p>
+              </div>
+              <div class="doc-paragraph" data-block="p3">
+                <p id="doc-text-p3">Press Option + Shift + T anywhere on macOS to capture and translate in place.</p>
+              </div>
+            </div>
+
+            <div class="selection-box" id="selection-box" style="left: 6%; top: 38%; width: 84%; height: 38%;">
+              <div class="selection-glass">
+                <canvas class="particle-canvas" id="particle-canvas" aria-hidden="true"></canvas>
+                <div class="selection-header-chip">
+                  <span class="sel-dot"></span>
+                  <span id="selection-status">已选中 2 段</span>
+                </div>
+                <div class="selection-output" id="selection-output"></div>
+              </div>
+              <span class="resize-handle rh-nw" data-handle="nw" aria-label="nw"></span>
+              <span class="resize-handle rh-ne" data-handle="ne" aria-label="ne"></span>
+              <span class="resize-handle rh-sw" data-handle="sw" aria-label="sw"></span>
+              <span class="resize-handle rh-se" data-handle="se" aria-label="se"></span>
+              <div class="sel-toolbar" id="sel-toolbar" role="toolbar" aria-label="划区翻译">
+                <button type="button" class="stb-btn" data-stb="ocr" title="OCR">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m8 0h3a1 1 0 0 0 1-1v-3M8 12h8"/></svg>
+                </button>
+                <button type="button" class="stb-btn is-active" data-stb="wand" title="原文 / 译文">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4V2m0 14v-2M8 9h2m10 0h2M3 21 15 9l-3-3L0 18z"/></svg>
+                </button>
+                <button type="button" class="stb-btn" data-stb="copy" title="Copy">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button type="button" class="stb-btn" data-stb="reset" title="Reset">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-window glass-window spotlight-card">
             <div class="window-chrome">
               <div class="traffic-lights" aria-hidden="true">
                 <span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span>
               </div>
-              <span class="window-title" data-i18n="hero_win_title">划区翻译</span>
-              <div class="shot-switch" role="group" aria-label="原文与译文切换">
-                <button type="button" class="shot-switch-btn" data-tlab-shot="before" aria-pressed="false" data-i18n="tlab_mode_orig">原文</button>
-                <button type="button" class="shot-switch-btn is-active" data-tlab-shot="after" aria-pressed="true" data-i18n="tlab_mode_trans">译文</button>
-              </div>
+              <span class="window-title" data-i18n="tlab_cmp_title">实机前后对比</span>
+              <span class="window-tag" data-i18n="tlab_cmp_legend">原文 ↔ 译文</span>
             </div>
-            <div class="region-shot-stage">
-              <img class="region-shot-img loupe-target" id="tlab-shot-before" src="./assets/images/before.webp" alt="划区翻译原文截图" width="1600" height="942" loading="lazy" decoding="async" data-title="划区翻译原文截图">
-              <img class="region-shot-img is-active loupe-target" id="tlab-shot-after" src="./assets/images/region.webp" alt="划区翻译译文截图" width="1600" height="942" loading="lazy" decoding="async" data-title="划区翻译译文截图">
-              <div class="scan-beam" id="tlab-scan-beam" aria-hidden="true"></div>
+            <div class="compare-window-body">
+              <div class="compare-frame" id="compare-frame">
+                <img src="./assets/images/before.webp" alt="原文实机截图" width="1600" height="942" loading="lazy" decoding="async">
+                <div class="compare-overlay" id="compare-overlay">
+                  <img src="./assets/images/region.webp" alt="译文实机截图" width="1600" height="942" loading="lazy" decoding="async">
+                </div>
+                <span class="compare-corner-tag tag-left" data-i18n="tlab_mode_trans">译文</span>
+                <span class="compare-corner-tag tag-right" data-i18n="tlab_mode_orig">原文</span>
+                <div class="compare-handle" id="compare-handle" role="slider" aria-label="实机前后对比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="54" tabindex="0">
+                  <span class="compare-knob">↔</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -406,16 +534,63 @@
           <h2 class="section-title" id="captions-lab-title">
             <span data-i18n="clab_title_1">实时双语</span><span class="aurora-text" data-i18n="clab_title_2">字幕。</span>
           </h2>
-          <p class="section-subtitle" data-i18n="clab_sub">悬浮双语字幕与完整字幕记录。</p>
+          <p class="section-subtitle" data-i18n="clab_sub">沉浸式极光画面、同步字幕、进度拖动与字幕记录。</p>
         </div>
 
-        <div class="tool-shot-grid grid-captions">
-          <figure class="real-shot-card glass-window spotlight-card">
-            <img src="./assets/images/captions.webp" alt="实时双语字幕实机画面" width="1920" height="1080" loading="lazy" decoding="async" class="loupe-target" data-title="实时双语字幕实机画面">
-          </figure>
-          <figure class="real-shot-card glass-window spotlight-card">
-            <img src="./assets/images/history.webp" alt="字幕记录实机窗口" width="1140" height="950" loading="lazy" decoding="async" class="loupe-target" data-title="字幕记录实机窗口">
-          </figure>
+        <div class="captions-layout">
+          <div class="caption-theater glass-window spotlight-card">
+            <div class="theater-screen">
+              <img src="./assets/images/captions.webp" alt="极光视频画面" width="1920" height="1080" loading="lazy" decoding="async" class="theater-bg">
+              <div class="theater-scrim"></div>
+
+              <div class="theater-hud-top">
+                <span class="hud-live-pill" id="caption-status-pill">
+                  <i class="live-dot"></i>
+                  <span id="caption-status-text" data-i18n="clab_live">转写中</span>
+                </span>
+                <div class="hud-audio-bars" id="caption-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="floating-caption" id="floating-caption">
+                <p class="cap-primary" id="cap-primary">北极光充满了整片夜空。</p>
+                <p class="cap-secondary" id="cap-secondary">The northern lights fill the night sky.</p>
+              </div>
+            </div>
+
+            <div class="cap-progress-wrap">
+              <span class="cap-time" id="cap-time-cur">00:04</span>
+              <input type="range" class="cap-scrubber" id="cap-scrubber" min="0" max="4" step="1" value="0" aria-label="字幕进度" style="--cap-pct: 0%">
+              <span class="cap-time is-end" id="cap-time-tot">00:25</span>
+            </div>
+
+            <div class="theater-controls">
+              <button type="button" class="ctrl-btn ctrl-play" id="cap-play-btn" aria-label="暂停">
+                <svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <svg class="icon icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.2-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z"/></svg>
+                <span id="cap-play-label" data-i18n="clab_pause">暂停</span>
+              </button>
+              <button type="button" class="ctrl-btn" id="cap-next-btn" data-i18n="clab_next">下一句 →</button>
+              <div class="speed-group" role="group" aria-label="Speed">
+                <button type="button" class="chip-btn" data-speed="0.75">0.75×</button>
+                <button type="button" class="chip-btn is-active" data-speed="1">1×</button>
+                <button type="button" class="chip-btn" data-speed="1.35">1.35×</button>
+              </div>
+              <div class="lang-pair-pills" role="group" aria-label="Language">
+                <button type="button" class="chip-btn is-active" data-cap-lang="en-zh" data-i18n="clab_pair_enzh">英 → 中</button>
+                <button type="button" class="chip-btn" data-cap-lang="ja-zh" data-i18n="clab_pair_jazh">日 → 中</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="caption-history glass-window spotlight-card" aria-label="字幕记录">
+            <div class="window-chrome">
+              <span class="window-title" data-i18n="clab_hist_title">字幕记录</span>
+              <button type="button" class="copy-mini-btn" id="cap-copy-all" data-i18n="clab_copy_all">复制全部</button>
+            </div>
+            <div class="history-list" id="caption-history-list"></div>
+          </aside>
         </div>
       </div>
     </section>
@@ -542,7 +717,7 @@
               <li data-i18n="perk_4">StoreKit 2 结算，一次买断，无自动续费</li>
             </ul>
 
-            <p class="demo-note" data-i18n="demo_note">本页工具画面均为 macOS 实机截图；购买与授权窗口为网页交互演示，实际功能与结算以 Mac App Store 客户端及 StoreKit 2 为准。</p>
+            <p class="demo-note" data-i18n="demo_note">本页交互演示用于展示产品体验，实际功能与结算以 Mac App Store 客户端及 StoreKit 2 为准。</p>
           </div>
 
           <!-- Live 1:1 Interactive Recreation of Latest Aurora Pro PurchaseWindow.swift -->
@@ -730,7 +905,7 @@
   <!-- Toast Feedback -->
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./assets/js/home-i18n.js?v=min10"></script>
-  <script src="./assets/js/home.js?v=min10"></script>
+  <script src="./assets/js/home-i18n.js?v=core3"></script>
+  <script src="./assets/js/home.js?v=core3"></script>
 </body>
 </html>

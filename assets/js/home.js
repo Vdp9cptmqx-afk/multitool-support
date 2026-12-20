@@ -558,8 +558,8 @@
 
   const navAnchors = $$('#nav-links a[href^="#"]');
   const featuresTrigger = $('#nav-features-trigger');
-  const featureSectionIds = new Set(['showcase', 'translator-lab', 'input-lab', 'captions-lab', 'studio-lab', 'longshot-lab']);
-  const sectionEls = ['#showcase', '#translator-lab', '#input-lab', '#captions-lab', '#studio-lab', '#longshot-lab', '#pricing']
+  const featureSectionIds = new Set(['showcase', 'live-lab', 'translator-lab', 'input-lab', 'captions-lab', 'studio-lab', 'longshot-lab']);
+  const sectionEls = ['#showcase', '#live-lab', '#translator-lab', '#input-lab', '#captions-lab', '#studio-lab', '#longshot-lab', '#pricing']
     .map((sel) => $(sel)).filter(Boolean);
 
   // Cached layout geometry — ZERO layout reads inside scroll frames!
@@ -1261,6 +1261,23 @@
   const capStatusPill = $('#caption-status-pill');
   const capStatusText = $('#caption-status-text');
   const capBars = $('#caption-bars');
+  const capScrubber = $('#cap-scrubber');
+  const capTimeCur = $('#cap-time-cur');
+  const capTimeTot = $('#cap-time-tot');
+
+  function syncCaptionProgress(idx) {
+    const list = captionScripts[capLang];
+    if (!list || !list.length) return;
+    const pct = list.length > 1 ? Math.round((idx / (list.length - 1)) * 100) : 100;
+    if (capScrubber) {
+      capScrubber.max = String(list.length - 1);
+      capScrubber.value = String(idx);
+      capScrubber.style.setProperty('--cap-pct', `${pct}%`);
+      capScrubber.setAttribute('aria-valuetext', `${list[idx]?.t || '00:00'} ${list[idx]?.zh || ''}`);
+    }
+    if (capTimeCur) capTimeCur.textContent = list[idx]?.t || '00:00';
+    if (capTimeTot) capTimeTot.textContent = list[list.length - 1]?.t || '00:25';
+  }
 
   function renderCaptionHistory() {
     if (!capHistoryList) return;
@@ -1290,6 +1307,7 @@
       capSecondary.textContent = item.src;
       floatingCaption.classList.remove('is-swapping');
     }, 170);
+    syncCaptionProgress(idx % list.length);
     renderCaptionHistory();
   }
 
@@ -1306,15 +1324,24 @@
   capPlayBtn?.addEventListener('click', () => {
     capPlaying = !capPlaying;
     capPlayBtn.classList.toggle('is-paused', !capPlaying);
-    capPlayLabel.textContent = capPlaying ? '暂停' : '继续';
+    const playLbl = capPlaying ? t('clab_pause') : t('clab_resume');
+    capPlayLabel.textContent = playLbl;
+    capPlayBtn.setAttribute('aria-label', playLbl);
     capStatusPill.classList.toggle('is-paused', !capPlaying);
-    capStatusText.textContent = capPlaying ? '转写中' : '已暂停';
+    capStatusText.textContent = capPlaying ? t('clab_live') : t('clab_paused');
     capBars.classList.toggle('is-paused', !capPlaying);
     scheduleCaption();
   });
 
   $('#cap-next-btn')?.addEventListener('click', () => {
     capIdx = (capIdx + 1) % captionScripts[capLang].length;
+    showCaption(capIdx);
+    scheduleCaption();
+  });
+
+  capScrubber?.addEventListener('input', () => {
+    const nextIdx = Math.max(0, Math.min(captionScripts[capLang].length - 1, parseInt(capScrubber.value, 10) || 0));
+    capIdx = nextIdx;
     showCaption(capIdx);
     scheduleCaption();
   });
@@ -1347,6 +1374,145 @@
 
   showCaption(0);
   scheduleCaption();
+
+  showCaption(0);
+  scheduleCaption();
+
+  // ---------- 11b. Live Translation Mac Display ----------
+  const liveGroup = $('#live-line-group');
+  const liveBeam = $('#live-shimmer-beam');
+  const livePill = $('#mac-live-pill');
+  const liveStatusTxt = $('#mac-live-status');
+  const livePauseBtn = $('#live-pause-btn');
+  const liveLangBtns = $$('[data-live-lang]');
+  const liveDots = $$('.mac-scene-dot');
+
+  const liveScenes = {
+    en: [
+      [
+        { src: 'The aurora ripples quietly across the winter fjord.', zh: '极光在冬日峡湾上空缓缓流淌。' },
+        { src: 'Stay in your current window — translated lines follow in place.', zh: '无需切换窗口，译文随画面原地更新。' },
+        { src: 'Pause anytime to read carefully or copy a sentence.', zh: '随时暂停，细看内容或复制原句。' }
+      ],
+      [
+        { src: 'Design review starts at 10:00 AM in Studio B.', zh: '设计评审于上午 10:00 在 B 室开始。' },
+        { src: 'Keep overlays translucent so the draft stays clear.', zh: '保持半透明面板，不遮挡底层文稿。' },
+        { src: 'OCR and translation run on your Mac first.', zh: '文字识别与翻译优先在本机完成。' }
+      ],
+      [
+        { src: 'Press Option + Shift + T to translate any screen region.', zh: '按下 ⌥⇧T 即可框选翻译屏幕任意区域。' },
+        { src: 'Results stay crisp across Retina and external displays.', zh: '在 Retina 与外接大屏上同样清晰锐利。' },
+        { src: 'Tuck it back into the menu bar when you are done.', zh: '用完后自动收回菜单栏，不占视线。' }
+      ]
+    ],
+    ja: [
+      [
+        { src: '静かな冬の夜、オーロラが湖面に映っています。', zh: '安静的冬夜里，极光映照在湖面上。' },
+        { src: 'ウィンドウを切り替えず、その場で訳文を更新します。', zh: '无需切换窗口，译文在原地实时更新。' },
+        { src: 'いつでも一時停止して、ゆっくり確認できます。', zh: '可随时暂停，方便细看或复制句子。' }
+      ],
+      [
+        { src: 'デザインレビューは午前 10 時から始まります。', zh: '设计评审将于上午 10 点开始。' },
+        { src: '半透明パネルなので、元の資料が隠れません。', zh: '半透明浮层，不会遮挡原始资料。' },
+        { src: '認識と翻訳は Mac ローカルを優先して処理します。', zh: '识别与翻译优先在 Mac 本机处理。' }
+      ],
+      [
+        { src: 'ショートカット一つで、必要なときだけ呼び出せます。', zh: '只需一个快捷键，需要时随时唤起。' },
+        { src: '大画面でも文字の輪郭がくっきり読みやすく。', zh: '大屏显示同样轮廓清晰、易于阅读。' },
+        { src: '使い終わったらメニューバーにすっと収納。', zh: '用完后自然收回菜单栏。' }
+      ]
+    ]
+  };
+
+  let liveLang = 'en';
+  let liveIdx = 0;
+  let livePlaying = true;
+  let liveInView = true;
+  let liveTimer = null;
+
+  function renderLiveScene(idx, animate = true) {
+    if (!liveGroup) return;
+    const scenes = liveScenes[liveLang] || liveScenes.en;
+    const lines = scenes[idx % scenes.length];
+    liveIdx = idx % scenes.length;
+    liveDots.forEach((d, i) => {
+      d.classList.toggle('is-active', i === liveIdx);
+      d.setAttribute('aria-pressed', String(i === liveIdx));
+    });
+    const swapDOM = () => {
+      liveGroup.innerHTML = lines.map((l) => `
+        <div class="live-line">
+          <span class="ll-src">${l.src}</span>
+          <span class="ll-zh">${l.zh}</span>
+        </div>
+      `).join('');
+      liveGroup.classList.remove('is-swapping');
+    };
+    if (animate && !prefersReducedMotion) {
+      liveGroup.classList.add('is-swapping');
+      if (liveBeam) {
+        liveBeam.classList.remove('is-sweeping');
+        void liveBeam.offsetWidth;
+        liveBeam.classList.add('is-sweeping');
+      }
+      setTimeout(swapDOM, 190);
+    } else {
+      swapDOM();
+    }
+  }
+
+  function scheduleLive() {
+    clearInterval(liveTimer);
+    if (!liveGroup || !livePlaying || !liveInView || document.hidden || prefersReducedMotion) return;
+    liveTimer = setInterval(() => {
+      renderLiveScene((liveIdx + 1) % liveScenes[liveLang].length, true);
+    }, 3800);
+  }
+
+  function syncLiveUI() {
+    if (livePill) livePill.classList.toggle('is-paused', !livePlaying);
+    if (liveStatusTxt) liveStatusTxt.textContent = livePlaying ? t('live_status_on') : t('live_status_off');
+    if (livePauseBtn) livePauseBtn.textContent = livePlaying ? t('live_pause') : t('live_resume');
+  }
+
+  if (liveGroup) {
+    renderLiveScene(0, false);
+    syncLiveUI();
+    scheduleLive();
+    document.addEventListener('visibilitychange', scheduleLive);
+    if ('IntersectionObserver' in window) {
+      const liveSec = $('#live-lab');
+      if (liveSec) {
+        new IntersectionObserver((entries) => {
+          liveInView = entries[0].isIntersecting;
+          scheduleLive();
+        }, { rootMargin: '120px 0px' }).observe(liveSec);
+      }
+    }
+    livePauseBtn?.addEventListener('click', () => {
+      livePlaying = !livePlaying;
+      syncLiveUI();
+      scheduleLive();
+    });
+    liveLangBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        liveLang = btn.dataset.liveLang === 'ja' ? 'ja' : 'en';
+        liveLangBtns.forEach((b) => {
+          const act = b === btn;
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-pressed', String(act));
+        });
+        renderLiveScene(0, true);
+        scheduleLive();
+      });
+    });
+    liveDots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        renderLiveScene(i, true);
+        scheduleLive();
+      });
+    });
+  }
 
   // ---------- 12. Interactive Screenshot Annotation Studio ----------
   const annoCanvas = $('#anno-canvas');
@@ -1988,6 +2154,7 @@
     updateSelectionOCR(false);
     if (capPlayLabel) capPlayLabel.textContent = capPlaying ? t('clab_pause') : t('clab_resume');
     if (capStatusText) capStatusText.textContent = capPlaying ? t('clab_live') : t('clab_paused');
+    syncLiveUI();
     syncExpiryDateText();
     setPayState(currentPayState);
     if (refreshLongshotI18n) refreshLongshotI18n();
